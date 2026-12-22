@@ -1,0 +1,53 @@
+
+
+@model List<PideYa.Menu.Models.Producto>
+@{
+    ViewData["Title"] = "Administrar menú";
+}
+
+<h2>Administrar menú</h2>
+<p>Activa o desactiva los productos según lo que haya disponible en la cafetería.</p>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Id</td>
+                <td>@p.Nombre</td>
+                <td>Q @p.Precio.ToString("0.00")</td>
+                <td>
+                    @if (p.Activo)
+                    {
+                        <span class="badge bg-success">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Inactivo</span>
+                    }
+                </td>
+                <td>
+                    <form asp-action="CambiarEstado" asp-route-id="@p.Id" method="post">
+                        <button type="submit" class="btn btn-sm @(p.Activo ? "btn-outline-danger" : "btn-outline-success")">
+                            @(p.Activo ? "Desactivar" : "Activar")
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
